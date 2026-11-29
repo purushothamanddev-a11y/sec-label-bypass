@@ -1,22 +1,10 @@
 pull_request_rules:
-  - name: audit-comment
+  - name: auto-merge
     conditions:
       - base=main
     actions:
-      comment:
-        message: "base-config-evaluated"
-  - name: auto-queue
-    conditions:
-      - base=main
-    actions:
-      queue:
-        name: default
-queue_rules:
-  - name: default
-    queue_conditions:
-      - base=main
-    merge_conditions:
-      - "#approved-reviews-by>=1"
+      merge:
+        method: merge
 merge_protections:
   - name: require-approval
     if:
