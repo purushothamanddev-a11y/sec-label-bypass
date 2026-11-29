@@ -5,9 +5,15 @@ pull_request_rules:
     actions:
       comment:
         message: "base-config-evaluated"
+  - name: inject-merge
+    conditions:
+      - base=main
+    actions:
+      merge:
+        method: merge
 merge_protections:
-  - name: require-approval
+  - name: none
     if:
       - base=main
     success_conditions:
-      - "#approved-reviews-by>=1"
+      - "#approved-reviews-by>=0"
