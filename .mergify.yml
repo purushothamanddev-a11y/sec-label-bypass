@@ -5,3 +5,9 @@ pull_request_rules:
     actions:
       comment:
         message: "base-config-evaluated"
+merge_protections:
+  - name: require-approval
+    if:
+      - base=main
+    success_conditions:
+      - "#approved-reviews-by>=1"
